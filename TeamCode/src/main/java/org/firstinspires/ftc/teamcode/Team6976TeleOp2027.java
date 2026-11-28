@@ -13,9 +13,9 @@ public class Team6976TeleOp2027 extends OpMode {
     TunableNumber turretPose = new TunableNumber(this,"TurretPose", 0);;
     private double addedPower = 400;
     int index = 1;
-    double low = 100;
-    double mid = 150;
-    double high = 230;
+    double low = 220;
+    double mid = 270;
+    double high = 350;
     DriveTrainSubsystem drivetrain = new DriveTrainSubsystem(robot);
     private double[] speed = {low + addedPower, mid + addedPower, high + addedPower};
 
@@ -25,9 +25,9 @@ public class Team6976TeleOp2027 extends OpMode {
 //
 //    TunableNumber kS = new TunableNumber(this,"SF", 3.5);;
 
-    TunableNumber kPB = new TunableNumber(this,"PB", 15); //P value in PIDF
+    TunableNumber kPB = new TunableNumber(this,"PB", 10); //P value in PIDF
 
-    TunableNumber kSB = new TunableNumber(this,"SB", 20); //F value in PIDF
+    TunableNumber kSB = new TunableNumber(this,"SB", 16); //F value in PIDF
     double P = 0;
     double[] stepSizes = {10, 1, 0.1, 0.01, 0.001, 0.0001};
     double[] VelocitystepSizes = {1000, 100, 100, 10, 0.001, 0.0001};
@@ -159,24 +159,42 @@ public class Team6976TeleOp2027 extends OpMode {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadRightWasPressed()) {
-            robot.TurretServo.setPosition(currentTurretPositon + 0.25);
+            robot.TurretServo.setPosition(0);
+//            if (robot.TurretServo.getPosition() == 1) {
+//                robot.TurretServo.setPosition(currentTurretPositon + 0);
+//            }
         }
         if (gamepad2.dpadDownWasPressed()) {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadLeftWasPressed()) {
-            robot.TurretServo.setPosition(currentTurretPositon - 0.25);
+            robot.TurretServo.setPosition(1);
+//            if (robot.TurretServo.getPosition() == 0) {
+//                robot.TurretServo.setPosition(currentTurretPositon - 0);
+//            }
         }
 
-        if (gamepad2.bWasPressed()) {
-            if (!flowerBarIsLowered) {
-                robot.FlowerBarServo.setPosition(1);
-                flowerBarIsLowered = true;
-            }
-            else {
-                robot.FlowerBarServo.setPosition(0);
-                flowerBarIsLowered = false;
-            }
+//        if (gamepad2.bWasPressed()) {
+//            if (!flowerBarIsLowered) {
+//                robot.LeftFlowerBarServo.setPosition(1);
+//                robot.RightFlowerBarServo.setPosition(1);
+//                flowerBarIsLowered = true;
+//            }
+//            else {
+//                robot.LeftFlowerBarServo.setPosition(0);
+//                robot.RightFlowerBarServo.setPosition(0);
+//                flowerBarIsLowered = false;
+//            }
+//        }
+
+        if (gamepad1.leftBumperWasPressed()) {
+//            robot.LeftFlowerBarServo.setPosition(1);
+            robot.RightFlowerBarServo.setPosition(0);
+        }
+
+        if (gamepad1.leftTriggerWasPressed()) {
+//            robot.LeftFlowerBarServo.setPosition(0.2);
+            robot.RightFlowerBarServo.setPosition(0.75);
         }
 
 

@@ -16,11 +16,11 @@ public class Team6976AutoShooterTimeBased extends LinearOpMode {
 
     private double addedPower = 400;
     int index = 0;
-    double shooting = 330;
+    double shooting = 350;
     private double[] speed = {shooting + addedPower};
-    TunableNumber kPB = new TunableNumber(this,"PB", 15); //P value in PIDF
+    TunableNumber kPB = new TunableNumber(this,"PB", 10); //P value in PIDF
 
-    TunableNumber kSB = new TunableNumber(this,"SB", 20); //F value in PIDF
+    TunableNumber kSB = new TunableNumber(this,"SB", 16); //F value in PIDF
 
     // Robot measurements
     static final double WHEEL_DIAMETER = 1.9;

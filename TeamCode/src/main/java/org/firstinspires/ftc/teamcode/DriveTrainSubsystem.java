@@ -75,10 +75,10 @@ public class DriveTrainSubsystem {
     }
 
     public void driveForward(double power) {
-        robot.DriveLeftFront.setPower(power);
+        robot.DriveLeftFront.setPower(-power);
         robot.DriveRightFront.setPower(-power);
         robot.DriveLeftBack.setPower(-power);
-        robot.DriveRightBack.setPower(power);
+        robot.DriveRightBack.setPower(-power);
     }
     //
     public void driveRight(double power) {
@@ -98,10 +98,10 @@ public class DriveTrainSubsystem {
 
     public void driveBackward(double power) {
         // Left Wheels                         //Right Wheels
-        robot.DriveLeftFront.setPower(-power);
-        robot.DriveRightFront.setPower(-power);
-        robot.DriveLeftBack.setPower(-power);
-        robot.DriveRightBack.setPower(-power);
+        robot.DriveLeftFront.setPower(power);
+        robot.DriveRightFront.setPower(power);
+        robot.DriveLeftBack.setPower(power);
+        robot.DriveRightBack.setPower(power);
     }
 
     public void stopDriveTrainMotors() {

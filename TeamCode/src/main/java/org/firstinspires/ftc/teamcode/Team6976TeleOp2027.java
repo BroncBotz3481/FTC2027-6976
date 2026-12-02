@@ -159,7 +159,7 @@ public class Team6976TeleOp2027 extends OpMode {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadRightWasPressed()) {
-            robot.TurretServo.setPosition(0);
+            robot.TurretServo.setPosition(0.2);
 //            if (robot.TurretServo.getPosition() == 1) {
 //                robot.TurretServo.setPosition(currentTurretPositon + 0);
 //            }
@@ -168,7 +168,7 @@ public class Team6976TeleOp2027 extends OpMode {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadLeftWasPressed()) {
-            robot.TurretServo.setPosition(1);
+            robot.TurretServo.setPosition(0.8);
 //            if (robot.TurretServo.getPosition() == 0) {
 //                robot.TurretServo.setPosition(currentTurretPositon - 0);
 //            }
@@ -188,13 +188,13 @@ public class Team6976TeleOp2027 extends OpMode {
 //        }
 
         if (gamepad1.leftBumperWasPressed()) {
-//            robot.LeftFlowerBarServo.setPosition(1);
+            robot.LeftFlowerBarServo.setPosition(1);
             robot.RightFlowerBarServo.setPosition(0);
         }
 
         if (gamepad1.leftTriggerWasPressed()) {
-//            robot.LeftFlowerBarServo.setPosition(0.2);
-            robot.RightFlowerBarServo.setPosition(0.75);
+            robot.LeftFlowerBarServo.setPosition(0);
+            robot.RightFlowerBarServo.setPosition(1);
         }
 
 

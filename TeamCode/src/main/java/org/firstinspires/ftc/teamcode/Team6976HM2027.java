@@ -21,7 +21,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Team6976HM2027 {
 
     public Servo TurretServo = null;
-//    public Servo LeftFlowerBarServo = null;
+    public Servo LeftFlowerBarServo = null;
     public Servo RightFlowerBarServo = null;
 //    public FlywheelMechanism shooter = null;
 //    public Motor flywheelMotor1 = null;
@@ -103,7 +103,7 @@ public class Team6976HM2027 {
 
 //        kicker = hwMap.get(Servo.class,"kicker");
         TurretServo = hwMap.get(Servo.class, "TurretServo");
-//        LeftFlowerBarServo = hwMap.get(Servo.class,"LeftFlowerBarServo");
+        LeftFlowerBarServo = hwMap.get(Servo.class,"LeftFlowerBarServo");
         RightFlowerBarServo = hwMap.get(Servo.class,"RightFlowerBarServo");
         //   Lights = hwMap.get(RevBlinkinLedDriver.class,"Lights");
 

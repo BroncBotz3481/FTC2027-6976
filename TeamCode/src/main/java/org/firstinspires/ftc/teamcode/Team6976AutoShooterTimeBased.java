@@ -44,6 +44,8 @@ public class Team6976AutoShooterTimeBased extends LinearOpMode {
 
         waitForStart();
 
+        robot.TurretServo.setPosition(0.5);
+
         shoot();
         sleep(3000);
         transfer();

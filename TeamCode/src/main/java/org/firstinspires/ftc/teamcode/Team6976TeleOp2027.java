@@ -16,18 +16,23 @@ public class Team6976TeleOp2027 extends OpMode {
     double low = 220;
     double mid = 270;
     double high = 350;
+    private double addedBackPower = 600;
+    double backLow = 220;
+    double backMid = 270;
+    double backHigh = 350;
     DriveTrainSubsystem drivetrain = new DriveTrainSubsystem(robot);
     private double[] speed = {low + addedPower, mid + addedPower, high + addedPower};
+    private double[] backSpeed = {backLow + addedBackPower, backMid + addedBackPower, backHigh + addedBackPower};
 
 
 
-//    double F = 0;TunableNumber kP = new TunableNumber(this,"PF", 8.5);
-//
-//    TunableNumber kS = new TunableNumber(this,"SF", 3.5);;
+    double F = 0;TunableNumber kP = new TunableNumber(this,"PF", 8.5);
 
-    TunableNumber kPB = new TunableNumber(this,"PB", 10); //P value in PIDF
+    TunableNumber kS = new TunableNumber(this,"SF", 15.1);;
 
-    TunableNumber kSB = new TunableNumber(this,"SB", 16); //F value in PIDF
+    TunableNumber kPB = new TunableNumber(this,"PB", 8.5); //P value in PIDF
+
+    TunableNumber kSB = new TunableNumber(this,"SB", 15.1); //F value in PIDF
     double P = 0;
     double[] stepSizes = {10, 1, 0.1, 0.01, 0.001, 0.0001};
     double[] VelocitystepSizes = {1000, 100, 100, 10, 0.001, 0.0001};
@@ -69,19 +74,19 @@ public class Team6976TeleOp2027 extends OpMode {
         robot.DriveLeftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         robot.DriveLeftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        robot.TurretServo.setPosition(0.5);
+        robot.TurretServo.setPosition(0.58);
     }
 
     @Override
     public void loop() {
 
-//        robot.backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(kP.getValueAsDouble(), 0, 0, kS.getValueAsDouble()));
+        robot.backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(kP.getValueAsDouble(), 0, 0, kS.getValueAsDouble()));
         robot.frontShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(kPB.getValueAsDouble(), 0, 0, kSB.getValueAsDouble()));
         boolean speedslow = gamepad1.right_bumper;
         double mag = speedslow ? 0.5 : 1.0;
 
-        double turretPosition = 0.5;
-        double currentTurretPositon = robot.TurretServo.getPosition();
+        double turretPosition = 0.58;
+//        double currentTurretPositon = robot.TurretServo.getPosition();
 
 
         if (gamepad1.left_stick_button && gamepad1.right_stick_button) {
@@ -149,17 +154,17 @@ public class Team6976TeleOp2027 extends OpMode {
 
         if (gamepad2.right_trigger_pressed){
             robot.frontShooter.setVelocity(speed[index] + addedPower);
-//            robot.backShooter.setVelocity(-speed[index] + addedPower);
+            robot.backShooter.setVelocity(-backSpeed[index] + addedBackPower);
         }
         robot.frontShooter.setPower(0);
-//        robot.backShooter.setPower(-0);
+        robot.backShooter.setPower(-0);
 
 
         if (gamepad2.dpadUpWasPressed()) {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadRightWasPressed()) {
-            robot.TurretServo.setPosition(0.2);
+            robot.TurretServo.setPosition(0.52);
 //            if (robot.TurretServo.getPosition() == 1) {
 //                robot.TurretServo.setPosition(currentTurretPositon + 0);
 //            }
@@ -168,7 +173,7 @@ public class Team6976TeleOp2027 extends OpMode {
             robot.TurretServo.setPosition(turretPosition);
         }
         if (gamepad2.dpadLeftWasPressed()) {
-            robot.TurretServo.setPosition(0.8);
+            robot.TurretServo.setPosition(0.6425);
 //            if (robot.TurretServo.getPosition() == 0) {
 //                robot.TurretServo.setPosition(currentTurretPositon - 0);
 //            }

@@ -28,7 +28,7 @@ public class Team6976HM2027 {
 //    public Motor flywheelMotor2 = null;
 
     public DcMotorEx frontShooter = null;
-//    public DcMotorEx backShooter = null;
+    public DcMotorEx backShooter = null;
 
 
     public DcMotor DriveRightBack = null;
@@ -63,7 +63,7 @@ public class Team6976HM2027 {
         imu.initialize(parameters);
 
         frontShooter = hwMap.get(DcMotorEx.class, "FrontFlywheel");
-//        backShooter = hwMap.get(DcMotorEx.class, "BackFlywheel");
+        backShooter = hwMap.get(DcMotorEx.class, "BackFlywheel");
 
 //        flywheelMotor2 = new Motor("FrontFlywheel")
 //                .ofType(MotorType.GOBILDA_6000)

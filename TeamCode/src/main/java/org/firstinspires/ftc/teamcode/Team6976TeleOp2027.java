@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp
 public class Team6976TeleOp2027 extends OpMode {
@@ -13,18 +14,18 @@ public class Team6976TeleOp2027 extends OpMode {
     TunableNumber turretPose = new TunableNumber(this,"TurretPose", 0);;
     private double addedPower = 400;
     int index = 1;
-    double low = 220;
-    double mid = 270;
-    double high = 350;
-    private double addedBackPower = 600;
-    double backLow = 220;
-    double backMid = 270;
-    double backHigh = 350;
+    double low = 20;
+    double mid = 50;
+    double high = 130;
+    private double addedBackPower = 400;
+    double backLow = 20;
+    double backMid = 50;
+    double backHigh = 130;
     DriveTrainSubsystem drivetrain = new DriveTrainSubsystem(robot);
     private double[] speed = {low + addedPower, mid + addedPower, high + addedPower};
     private double[] backSpeed = {backLow + addedBackPower, backMid + addedBackPower, backHigh + addedBackPower};
 
-
+    ElapsedTime burstTransferTimer = new ElapsedTime();
 
     double F = 0;TunableNumber kP = new TunableNumber(this,"PF", 8.5);
 
@@ -146,18 +147,28 @@ public class Team6976TeleOp2027 extends OpMode {
 //            robot.TransferRight.setPower(0);
 //        }
 
-        if (gamepad2.a) {
+//        if (gamepad2.a) {
+//            robot.TransferMotor.setPower(-1 * isNeg);
+//        } else{
+//            robot.TransferMotor.setPower(0);
+//        }
+
+        if (gamepad2.aWasPressed()) {
+            burstTransferTimer.reset();
+        }
+
+        if (burstTransferTimer.seconds() < 0.1){
             robot.TransferMotor.setPower(-1 * isNeg);
-        } else{
+        } else {
             robot.TransferMotor.setPower(0);
         }
 
         if (gamepad2.right_trigger_pressed){
             robot.frontShooter.setVelocity(speed[index] + addedPower);
-            robot.backShooter.setVelocity(-backSpeed[index] + addedBackPower);
+            robot.backShooter.setVelocity(-backSpeed[index] - addedBackPower);
         }
         robot.frontShooter.setPower(0);
-        robot.backShooter.setPower(-0);
+        robot.backShooter.setPower(0);
 
 
         if (gamepad2.dpadUpWasPressed()) {

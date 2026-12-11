@@ -82,6 +82,7 @@ public class BurstTransferTest extends OpMode {
 //
 //        double turretPosition = 0.5;
 //        double currentTurretPositon = robot.TurretServo.getPosition();
+//        double buttonWasPressed = 1;
 //
 //
 //        if (gamepad1.left_stick_button && gamepad1.right_stick_button) {
@@ -140,13 +141,14 @@ public class BurstTransferTest extends OpMode {
 //            robot.TransferRight.setPower(0);
 //        }
 
-        if (gamepad2.a) {
-            if (burstTransferTimer.seconds() < 0.5){
-                robot.TransferMotor.setPower(1);
-            } else {
-                robot.TransferMotor.setPower(0);
-            }
+        if (gamepad2.aWasPressed()) {
+                burstTransferTimer.reset();
+        }
 
+        if (burstTransferTimer.seconds() < 0.3){
+            robot.TransferMotor.setPower(-1);
+        } else {
+            robot.TransferMotor.setPower(0);
         }
 
         }

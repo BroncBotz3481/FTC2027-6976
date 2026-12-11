@@ -50,7 +50,7 @@ public class Team6976AutoShooterTimeBased extends LinearOpMode {
         sleep(3000);
         transfer();
         sleep(5000);
-        stopTransfer();
+//        stopTransfer();
         stopShoot();
         robot.DriveRightFront.setPower(-1);
         robot.DriveRightBack.setPower(1);
@@ -99,17 +99,24 @@ public class Team6976AutoShooterTimeBased extends LinearOpMode {
         robot.frontShooter.setVelocity(speed[index] + addedPower);
     }
 
-    private void transfer() {
-        robot.TransferMotor.setPower(-1);
-    }
+//    private void transfer() {
+//        robot.TransferMotor.setPower(-1);
+//    }
 
+    private void transfer() {
+        for (double i = 0; i < 4; i++){
+            robot.TransferMotor.setPower(-1);
+            sleep(100);
+            robot.TransferMotor.setPower(0);
+        }
+    }
     private void stopShoot() {
         robot.frontShooter.setVelocity(0);
     }
 
-    private void stopTransfer() {
-        robot.TransferMotor.setPower(0);
-    }
+//    private void stopTransfer() {
+//        robot.TransferMotor.setPower(0);
+//    }
 
     // Convert inches to encoder ticks
     public int inchesToTicks(double inches) {

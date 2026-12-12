@@ -23,13 +23,13 @@ public class FlywheelMechansim extends OpMode {
     int stepIndex = 1;
     int VelocitystepIndexstepIndex = 1;
     double isNeg = 1;
-
+    double turretPosition = 0.58;
     @Override
     public void init() {
         robot.Map(hardwareMap);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         robot.frontShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-//        robot.backShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        robot.backShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         telemetry.addLine("Init Complete");
     }
 
@@ -85,6 +85,18 @@ public class FlywheelMechansim extends OpMode {
         } if (gamepad1.leftBumperWasPressed()){
             robot.IntakeMotor.setPower(0 * isNeg);
         }
+        if (gamepad2.dpadUpWasPressed()) {
+            robot.TurretServo.setPosition(turretPosition);
+        }
+        if (gamepad2.dpadRightWasPressed()) {
+            robot.TurretServo.setPosition(0.52);
+        }
+        if (gamepad2.dpadDownWasPressed()) {
+            robot.TurretServo.setPosition(turretPosition);
+        }
+        if (gamepad2.dpadLeftWasPressed()) {
+            robot.TurretServo.setPosition(0.6425);
+        }
 //        if (gamepad2.a){
 //            robot.TransferLeft.setPower(1 * isNeg);
 //            robot.TransferRight.setPower(-1 * isNeg);
@@ -94,11 +106,11 @@ public class FlywheelMechansim extends OpMode {
 //        }
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
-//        PIDFCoefficients backpidfCoefficients = new PIDFCoefficients(P, 0, 0, F );
+        PIDFCoefficients backpidfCoefficients = new PIDFCoefficients(P, 0, 0, F );
         robot.frontShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-//        robot.backShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, backpidfCoefficients);
+        robot.backShooter.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, backpidfCoefficients);
         robot.frontShooter.setVelocity(curTargetVelocity);
-//        robot.backShooter.setVelocity(-curTargetVelocity);
+        robot.backShooter.setVelocity(-curTargetVelocity);
 
         double curVelocity = robot.frontShooter.getVelocity();
         double error = curTargetVelocity - curVelocity;

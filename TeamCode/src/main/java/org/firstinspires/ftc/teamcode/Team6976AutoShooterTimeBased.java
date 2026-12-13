@@ -14,14 +14,14 @@ public class Team6976AutoShooterTimeBased extends LinearOpMode {
     Team6976HM2027 robot = new Team6976HM2027();
     ElapsedTime Time = new ElapsedTime();
 
-    private double addedPower = 300;
+    private double addedPower = 400;
     int index = 0;
-    double shooting = 150;
+    double shooting = 0;
     private double[] speed = {shooting + addedPower};
-    TunableNumber kPB = new TunableNumber(this, "PF", 8.5);
-    TunableNumber kSB = new TunableNumber(this, "SF", 15.1);
-    TunableNumber kP = new TunableNumber(this, "PB", 8.5); // P value in PIDF
-    TunableNumber kS = new TunableNumber(this, "SB", 15.1); // F value in PIDF
+    TunableNumber kPB = new TunableNumber(this, "PF", 13);
+    TunableNumber kSB = new TunableNumber(this, "SF", 11);
+    TunableNumber kP = new TunableNumber(this, "PB", 30); // P value in PIDF
+    TunableNumber kS = new TunableNumber(this, "SB", 18); // F value in PIDF
 
     // Robot measurements
     static final double WHEEL_DIAMETER = 1.9;

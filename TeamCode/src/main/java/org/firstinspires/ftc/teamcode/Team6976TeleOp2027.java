@@ -13,7 +13,7 @@ public class Team6976TeleOp2027 extends OpMode {
     private double addedPower = 400;
     int index = 0;
     double low = 20;
-    double mid = 50;
+    double mid = 30;
     double high = 130;
     private double addedBackPower = 400;
     double backLow = 20;
@@ -25,10 +25,12 @@ public class Team6976TeleOp2027 extends OpMode {
     ElapsedTime burstTransferTimer = new ElapsedTime();
     boolean cornerShooting = false;
     double F = 0;
-    TunableNumber kPB = new TunableNumber(this, "PF", 8.5);
-    TunableNumber kSB = new TunableNumber(this, "SF", 15.1);
-    TunableNumber kP = new TunableNumber(this, "PB", 8.5); // P value in PIDF
-    TunableNumber kS = new TunableNumber(this, "SB", 15.1); // F value in PIDF
+// back shooter
+    TunableNumber kPB = new TunableNumber(this, "PB", 13);
+    TunableNumber kSB = new TunableNumber(this, "SB", 11);
+    //front
+    TunableNumber kP = new TunableNumber(this, "P", 30); // P value in PIDF
+    TunableNumber kS = new TunableNumber(this, "S", 18); // F value in PIDF
     TunableNumber CornerkPB = new TunableNumber(this, "CornerPF", 9);
     TunableNumber CornerkSB = new TunableNumber(this, "CornerSF", 15.1);
     TunableNumber CornerkP = new TunableNumber(this, "CornerPB", 9); // P value in PIDF
@@ -58,14 +60,17 @@ public class Team6976TeleOp2027 extends OpMode {
         robot.DriveLeftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         robot.DriveLeftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         // Apply normal shooting PIDF and center turret at startup
+        robot.TurretServo.setPosition(0.58);
+
+    }
+    @Override
+    public void loop() {
+
         robot.backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(kPB.getValueAsDouble(), 0, 0, kSB.getValueAsDouble()));
         robot.frontShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(kP.getValueAsDouble(), 0, 0, kS.getValueAsDouble()));
-        robot.TurretServo.setPosition(0.58);
-    }
-    @Override
-    public void loop() {
+
         boolean speedslow = gamepad1.right_bumper;
         double mag = speedslow ? 0.5 : 1.0;
         double turretPosition = 0.58;
@@ -122,13 +127,20 @@ public class Team6976TeleOp2027 extends OpMode {
             burstTransferTimer.reset();
         } else {
             robot.TransferMotor.setPower(0);
+
+            if (burstTransferTimer.seconds() < 0.1) {
+                robot.TransferMotor.setPower(-1);
+            }
         }
         if (burstTransferTimer.seconds() < 0.1) {
             robot.TransferMotor.setPower(-1);
         }
-        if (gamepad2.rightBumperWasPressed()) {
+        if (gamepad2.bWasPressed()) {
             robot.IntakeMotor.setPower(1);
-            robot.TransferMotor.setPower(1);
+            burstTransferTimer.reset();
+            if (burstTransferTimer.seconds() < 1) {
+                robot.TransferMotor.setPower(1);
+            }
         }
         if (gamepad2.left_trigger_pressed) {
             robot.IntakeMotor.setPower(-1);

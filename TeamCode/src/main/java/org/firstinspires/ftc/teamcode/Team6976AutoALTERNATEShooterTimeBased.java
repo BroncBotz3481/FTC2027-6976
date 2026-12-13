@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name = "Team6976AutoShooterTimeBased", group = "6976")
+@Autonomous(name = "Team6976AutoALTERNATEShooterTimeBased", group = "6976")
 public class Team6976AutoALTERNATEShooterTimeBased extends LinearOpMode {
 
     Team6976HM2027 robot = new Team6976HM2027();

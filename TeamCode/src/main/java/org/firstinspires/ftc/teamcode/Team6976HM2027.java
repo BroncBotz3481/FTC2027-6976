@@ -39,6 +39,8 @@ public class Team6976HM2027 {
     public DcMotor IntakeMotor = null;
     public DcMotor TransferMotor = null;
 
+
+
 //    public Servo kicker = null;
 
     public double num = 0;
@@ -52,6 +54,8 @@ public class Team6976HM2027 {
 
 
         hwMap = hardwareMap;
+
+
 
         // Retrieve the IMU from the hardware map
         imu = hardwareMap.get(IMU.class, "imu");

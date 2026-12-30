@@ -8,6 +8,8 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.race;
 
 
@@ -18,17 +20,30 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
+import org.firstinspires.ftc.teamcode.Commands.ShootCommand;
+import org.firstinspires.ftc.teamcode.Commands.TurretCommand;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Team6976HM2027;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 
 @Autonomous(name = "Team6976PedroAuto", group = "pedro")
 public class Team6976PedroAuto extends OpMode {
 
     private Follower follower;
-    private Team6976HM2027 HwMap = new Team6976HM2027();
+    private Team6976HM2027 robot = new Team6976HM2027();
+    private VoltageSensor voltageSensor;
+    private Command shootNormal = new ShootCommand(robot, voltageSensor, false);
+    private Command conerShooting = new ShootCommand(robot, voltageSensor, true);
+    private Command centerTurretPose = new TurretCommand(robot, Constants.Turret.CENTER_POSITION);
+    private Command leftTurretPose = new TurretCommand(robot, Constants.Turret.CORNER_LEFT_POSITION);
+    private Command rightTurretPose = new TurretCommand(robot, Constants.Turret.CORNER_RIGHT_POSITION);
+
+    private Command intake = new IntakeCommand(robot);
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(58.7078, 8.2708, 90);
@@ -71,12 +86,45 @@ public class Team6976PedroAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, gardenPrepare()),
+                centerTurretPose,
                 race(
-                        follow(follower, intakeGarden()),
-                        waitMs(2000) // Timeout in milliseconds: moves on after 2 seconds if stuck
+                        sequential(
+                                shootNormal,
+                                waitMs(5000)
+                        ),
+                        sequential(
+                                waitMs(1000), // Wait 0.5 seconds before starting intake
+                                intake
+                        ),
+                        waitMs(5000)
                 ),
+                leftTurretPose,
+                parallel(
+                        conerShooting.raceWith(waitMs(5000)),
+                        intake.raceWith(waitMs(5000)),
+                    sequential(
+                        follow(follower, gardenPrepare()),
+
+                        race(
+                                follow(follower, intakeGarden()),
+                                waitMs(2000) // Timeout in milliseconds: moves on after 2 seconds if stuck
+                        )
+                    )
+                )
+                ,
+                centerTurretPose,
                 follow(follower, otherSide()),
+                race(
+                        sequential(
+                                shootNormal,
+                                waitMs(5000)
+                        ),
+                        sequential(
+                                waitMs(1000), // Wait 0.5 seconds before starting intake
+                                intake
+                        ),
+                        waitMs(5000)
+                ),
                 follow(follower, prepareFlower()),
                 follow(follower, intakeFlower()),
                 follow(follower, park())
@@ -92,8 +140,8 @@ public class Team6976PedroAuto extends OpMode {
     public void init() {
 
         Scheduler.reset();
-
-        follower = Constants.create(hardwareMap);
+        robot.TurretServo.setPosition(1);
+        follower = PedroConstants.create(hardwareMap);
 
         follower.setPose(start);
 

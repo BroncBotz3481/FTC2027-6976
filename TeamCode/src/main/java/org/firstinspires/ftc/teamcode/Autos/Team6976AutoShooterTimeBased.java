@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.danpeled.msftc.dashboard.TunableNumber;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -8,19 +8,22 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Autonomous(name = "Team6976AutoShooterV2TimeBased", group = "6976")
-public class Team6976AutoShooterV2TimeBased extends LinearOpMode {
+import org.firstinspires.ftc.teamcode.Team6976HM2027;
+
+@Autonomous(name = "Team6976AutoShooterTimeBased", group = "6976")
+public class Team6976AutoShooterTimeBased extends LinearOpMode {
 
     Team6976HM2027 robot = new Team6976HM2027();
     ElapsedTime Time = new ElapsedTime();
 
     private double addedPower = 400;
     int index = 0;
-    double shooting = 330;
+    double shooting = 0;
     private double[] speed = {shooting + addedPower};
-    TunableNumber kPB = new TunableNumber(this,"PB", 15); //P value in PIDF
-
-    TunableNumber kSB = new TunableNumber(this,"SB", 20); //F value in PIDF
+    TunableNumber kPB = new TunableNumber(this, "PF", 13);
+    TunableNumber kSB = new TunableNumber(this, "SF", 11);
+    TunableNumber kP = new TunableNumber(this, "PB", 30); // P value in PIDF
+    TunableNumber kS = new TunableNumber(this, "SB", 18); // F value in PIDF
 
     // Robot measurements
     static final double WHEEL_DIAMETER = 1.9;
@@ -36,7 +39,9 @@ public class Team6976AutoShooterV2TimeBased extends LinearOpMode {
         resetEncoders();
         setDriveMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //        robot.TurretServo.setPosition(0);
-        robot.frontShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(kPB.getValueAsDouble(), 0, 0, kSB.getValueAsDouble()));
+        robot.backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
+                new PIDFCoefficients(kPB.getValueAsDouble(), 0, 0, kSB.getValueAsDouble()));
+        robot.frontShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(kP.getValueAsDouble(), 0, 0, kS.getValueAsDouble()));
 
         telemetry.addLine("Ready to start");
         telemetry.update();
@@ -44,49 +49,33 @@ public class Team6976AutoShooterV2TimeBased extends LinearOpMode {
 
         waitForStart();
 
+        robot.TurretServo.setPosition(0.58);
+
         shoot();
-        sleep(3000);
+        sleep(4000);
         transfer();
-        sleep(3000);
-        stopTransfer();
+        sleep(5000);
+//        stopTransfer();
         stopShoot();
-        intake();
-        robot.DriveRightFront.setPower(1);
+        robot.DriveRightFront.setPower(-1);
         robot.DriveRightBack.setPower(1);
         robot.DriveLeftFront.setPower(1);
-        robot.DriveLeftBack.setPower(1);
+        robot.DriveLeftBack.setPower(-1);
         sleep(700);
-        stopIntake();
         robot.DriveLeftFront.setPower(-1);
         robot.DriveLeftBack.setPower(-1);
         robot.DriveRightBack.setPower(-1);
         robot.DriveRightFront.setPower(-1);
-        sleep(700);
-        shoot();
-        sleep(3000);
-        transfer();
-        sleep(3000);
-        stopShoot();
-        stopTransfer();
-        robot.DriveRightFront.setPower(1);
-        robot.DriveRightBack.setPower(1);
-        robot.DriveLeftFront.setPower(1);
-        robot.DriveLeftBack.setPower(1);
-        sleep(300);
-        robot.DriveRightFront.setPower(1);
-        robot.DriveRightBack.setPower(-1);
-        robot.DriveLeftFront.setPower(-1);
-        robot.DriveLeftBack.setPower(1);
         sleep(1500);
-        robot.DriveRightFront.setPower(1);
-        robot.DriveRightBack.setPower(1);
-        robot.DriveLeftFront.setPower(1);
-        robot.DriveLeftBack.setPower(1);
-        sleep(150);
-        robot.DriveRightFront.setPower(0);
-        robot.DriveRightBack.setPower(0);
+        robot.DriveRightFront.setPower(-0.7);
+        robot.DriveRightBack.setPower(0.7);
+        robot.DriveLeftFront.setPower(0.7);
+        robot.DriveLeftBack.setPower(-0.7);
+        sleep(400);
         robot.DriveLeftFront.setPower(0);
         robot.DriveLeftBack.setPower(0);
+        robot.DriveRightBack.setPower(0);
+        robot.DriveRightFront.setPower(0);
 
 
 
@@ -112,28 +101,30 @@ public class Team6976AutoShooterV2TimeBased extends LinearOpMode {
                 "%.1f TPS", robot.frontShooter.getVelocity());
     }
     private void shoot() {
+        robot.backShooter.setVelocity(-speed[index] - addedPower);
         robot.frontShooter.setVelocity(speed[index] + addedPower);
-    } //current velocity is 1130
+    }
+
+//    private void transfer() {
+//        robot.TransferMotor.setPower(-1);
+//    }
 
     private void transfer() {
-        robot.TransferMotor.setPower(-1); // max velocity
+        for (double i = 0; i < 5; i++){
+            robot.TransferMotor.setPower(-1);
+            sleep(100);
+            robot.TransferMotor.setPower(0);
+            sleep(1000);
+        }
     }
-
-    private void intake() {
-        robot.IntakeMotor.setPower(-1);
-    }
-
     private void stopShoot() {
+        robot.backShooter.setVelocity(0);
         robot.frontShooter.setVelocity(0);
     }
 
-    private void stopTransfer() {
-        robot.TransferMotor.setPower(0);
-    }
-
-    private void stopIntake() {
-        robot.IntakeMotor.setPower(0);
-    }
+//    private void stopTransfer() {
+//        robot.TransferMotor.setPower(0);
+//    }
 
     // Convert inches to encoder ticks
     public int inchesToTicks(double inches) {

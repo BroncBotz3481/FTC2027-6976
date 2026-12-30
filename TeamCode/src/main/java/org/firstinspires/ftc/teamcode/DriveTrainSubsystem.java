@@ -20,7 +20,8 @@ public class DriveTrainSubsystem {
         // The equivalent button is start on Xbox-style controllers.
 
 
-        double botHeading = robot.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+        robot.pinpoint.update(); // Pulls fresh data from the Pinpoint over I2C
+        double botHeading = robot.pinpoint.getPosition().getHeading(AngleUnit.RADIANS);
 
         // Rotate the movement direction counter to the bot's rotation
         double rotX = x * Math.cos(-botHeading) - y * Math.sin(-botHeading);

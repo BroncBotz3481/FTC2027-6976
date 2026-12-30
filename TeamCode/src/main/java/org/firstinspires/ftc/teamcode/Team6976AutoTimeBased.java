@@ -30,31 +30,35 @@ public class Team6976AutoTimeBased extends LinearOpMode {
 
         waitForStart();
 
-        robot.DriveLeftFront.setPower(-0.1);
-        robot.DriveLeftBack.setPower(-0.1);
-        robot.DriveRightBack.setPower(-0.1);
         robot.DriveRightFront.setPower(-0.1);
+        robot.DriveRightBack.setPower(0.1);
+        robot.DriveLeftFront.setPower(0.1);
+        robot.DriveLeftBack.setPower(-0.1);
+//        sleep(500);
+//        robot.DriveRightFront.setPower(0);
+//        robot.DriveRightBack.setPower(0);
+//        robot.DriveLeftFront.setPower(0);
+//        robot.DriveLeftBack.setPower(0);
 
-//        sleep(1500);
+
 //
-//        robot.DriveLeftFront.setPower(-0.5);
-//        robot.DriveLeftBack.setPower(-0.5);
-//        robot.DriveRightBack.setPower(0.5);
-//        robot.DriveRightFront.setPower(0.5);
+//
 
-        if (opModeIsActive()) {
-
-            // 1. Drive forward 24 inches
-            driveForward(24, 0.5, 4000);
-
-            // 2. Strafe left 10 inches
-            strafeLeft(10, 0.5, 3000);
-
-            // 3. Turn 180 degrees
-
-        }
-
-        stopDrive();
+//        if (opModeIsActive()) {
+//
+//            // 1. Drive forward 24 inches
+//            robot.DriveLeftFront.setPower(0.2);
+//            robot.DriveLeftBack.setPower(0.2);
+//            robot.DriveRightBack.setPower(0.2);
+//            robot.DriveRightFront.setPower(0.2);
+//
+//            // 2. Strafe left 10 inches
+//
+//            // 3. Turn 180 degrees
+//
+//        }
+//
+//        stopDrive();
     }
 
     // Convert inches to encoder ticks

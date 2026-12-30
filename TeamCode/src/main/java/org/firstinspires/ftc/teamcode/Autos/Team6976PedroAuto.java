@@ -37,8 +37,9 @@ public class Team6976PedroAuto extends OpMode {
     private Follower follower;
     private Team6976HM2027 robot = new Team6976HM2027();
     private VoltageSensor voltageSensor;
-    private Command shootNormal = new ShootCommand(robot, voltageSensor, false);
-    private Command conerShooting = new ShootCommand(robot, voltageSensor, true);
+    private Command conerShooting;
+    private Command forwardShooting;
+   
     private Command centerTurretPose = new TurretCommand(robot, Constants.Turret.CENTER_POSITION);
     private Command leftTurretPose = new TurretCommand(robot, Constants.Turret.CORNER_LEFT_POSITION);
     private Command rightTurretPose = new TurretCommand(robot, Constants.Turret.CORNER_RIGHT_POSITION);
@@ -84,12 +85,32 @@ public class Team6976PedroAuto extends OpMode {
         return Paths.curve(intakeFlower, parkControl1, park).constant(park);
     }
 
+    @Override
+    public void init() {
+
+        Scheduler.reset();
+        voltageSensor = hardwareMap.voltageSensor.iterator().next();
+        forwardShooting = new ShootCommand(robot, voltageSensor, false);
+        conerShooting = new ShootCommand(robot, voltageSensor, true);
+        follower = PedroConstants.create(hardwareMap);
+
+        follower.setPose(start);
+
+        //Team6976HM2027.Map(hardwareMap);
+
+        telemetry.addLine("Wait Shoot Park Initialized");
+        telemetry.addData("Start X", start.x());
+        telemetry.addData("Start Y", start.y());
+        telemetry.update();
+    }
+
+
     private Command autoRoutine() {
         return sequential(
                 centerTurretPose,
                 race(
                         sequential(
-                                shootNormal,
+                                forwardShooting,
                                 waitMs(5000)
                         ),
                         sequential(
@@ -116,7 +137,7 @@ public class Team6976PedroAuto extends OpMode {
                 follow(follower, otherSide()),
                 race(
                         sequential(
-                                shootNormal,
+                                forwardShooting,
                                 waitMs(5000)
                         ),
                         sequential(
@@ -136,22 +157,6 @@ public class Team6976PedroAuto extends OpMode {
 
 
 
-    @Override
-    public void init() {
-
-        Scheduler.reset();
-        robot.TurretServo.setPosition(1);
-        follower = PedroConstants.create(hardwareMap);
-
-        follower.setPose(start);
-
-        //Team6976HM2027.Map(hardwareMap);
-
-        telemetry.addLine("Wait Shoot Park Initialized");
-        telemetry.addData("Start X", start.x());
-        telemetry.addData("Start Y", start.y());
-        telemetry.update();
-    }
 
     @Override
     public void start() {
